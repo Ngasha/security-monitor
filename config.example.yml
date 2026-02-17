@@ -1,0 +1,23 @@
+servers:
+  - name: prod-web-01
+    host: 192.168.1.10
+    port: 22
+    user: admin
+    key_file: ~/.ssh/id_rsa
+
+alerts:
+  email:
+    enabled: true
+    smtp_server: smtp.gmail.com
+    from: security@example.com
+    to: [admin@example.com]
+  
+  slack:
+    enabled: true
+    webhook_url: https://hooks.slack.com/services/YOUR/WEBHOOK
+    channel: "#security-alerts"
+
+monitoring:
+  interval: 300
+  log_retention_days: 90
+  max_failed_logins: 5
